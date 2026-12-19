@@ -22,6 +22,8 @@ platform's subject areas reach the knowledge base.
 | [docs/SETUP.md](docs/SETUP.md) | **Setup guide:** first-time install on macOS / Linux / Windows, configuration reference, verification |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture, upload screening, retrieval, multi-agent workflow, model selection, guardrails, evaluation, limitations, challenges |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Future work: deployment, quality and cost, new agents, knowledge management, UX, security, observability |
+| [docs/explainer/](docs/explainer/README.md) | **Explainer pack for non-technical readers:** 8 diagrams, 3 animated GIFs and a 14-slide deck with speaker notes, all in plain language |
+| [docs/explainer-technical/](docs/explainer-technical/README.md) | **Technical explainer pack:** 9 diagrams, 3 animated GIFs and a 19-slide walkthrough with speaker notes: architecture, pipeline, retrieval, agent graph, guardrails, reliability, evaluation, stack |
 
 ## Architecture
 
