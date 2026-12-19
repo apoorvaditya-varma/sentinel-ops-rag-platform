@@ -27,7 +27,12 @@ platform's subject areas reach the knowledge base.
 
 ## Architecture
 
-![Platform architecture](docs/architecture.svg)
+![Platform architecture](docs/architecture.png)
+
+Ingestion path on the left (file-type guardrail, quarantine, parse, content scan, domain relevance, chunk, embed, load tables),
+query path on the right (input guard, supervisor, researcher, analyst, writer, reviewer, output guard). Everything runs on the
+local machine; only prompts and excerpts leave for the LLM provider over HTTPS. An editable SVG version is at
+[docs/architecture.svg](docs/architecture.svg); more diagrams and animations are in the [technical explainer pack](docs/explainer-technical/README.md).
 
 ## Quick start
 
@@ -46,6 +51,10 @@ Settings) the chat shows the most relevant passages with their sources. Day-to-d
 locations and troubleshooting are in the [operations handbook](docs/HANDBOOK.md).
 
 ## How questions are answered (multi-agent)
+
+![Agent graph execution: supervisor, researcher, analyst, writer, reviewer](docs/explainer-technical/animations/anim_graph_execution.gif)
+
+*One question travelling through the LangGraph workflow: supervisor plan, researcher retrieve-and-grade loop, analyst SQL, writer, reviewer, finalize.*
 
 A **supervisor** agent plans which **specialist agents** to use, based on their registered capabilities
 (`src/agents/registry.py`). Later specialists receive earlier findings:
@@ -116,6 +125,10 @@ is rejected or, if borderline, sent for an LLM decision or manual review.
 
 ## Guardrails
 
+![Upload screening pipeline](docs/explainer-technical/animations/anim_upload_screening.gif)
+
+*Upload screening: file-type guardrail, quarantine, parse, content scan, domain relevance, then accept / needs review / reject.*
+
 | When | What | Status |
 |---|---|---|
 | Upload: file type | Allow/block lists; magic-byte checks; macro, zip-bomb and double-extension detection; size and page limits; filename sanitising; duplicate detection | ✅ |
@@ -130,6 +143,10 @@ is rejected or, if borderline, sent for an LLM decision or manual review.
 | Runtime | Retries with backoff, LLM timeout, recursion limit, bounded loops, fallback to passages if writing fails | ✅ |
 
 ## Retrieval quality
+
+![Hybrid retrieval: dense + BM25, RRF, rerank, identifier pinning](docs/explainer-technical/animations/anim_hybrid_retrieval.gif)
+
+*Hybrid retrieval: dense and BM25 prefetch, reciprocal rank fusion, cross-encoder rerank, identifier pinning, top 5.*
 
 Measured on 24 golden questions over the sample corpus, counting a hit only when the chunk that
 contains the answer is retrieved: the configuration in use (hybrid search + reranker + identifier
@@ -289,11 +306,11 @@ scripts/
   check_setup.py            Environment + model verification
   ingest.py                 Screen + index files / folders from the CLI; --reindex
   generate_sample_data.py   Synthetic corpus
-  draw_architecture.py      Renders docs/architecture.svg
+  draw_architecture.py      Renders docs/architecture.svg (docs/architecture.png is the exported poster)
 data/
   sample_docs/              Demo corpus (+ extra/, offtopic/, redteam/ for hand uploads)
   eval/                     retrieval_golden.yaml (24 questions), answer_golden.yaml (13 questions)
-docs/                       HANDBOOK.md, SETUP.md, ARCHITECTURE.md, architecture.svg
+docs/                       HANDBOOK.md, SETUP.md, ARCHITECTURE.md, architecture.svg/.png, explainer/, explainer-technical/
 tests/                      pytest suite (offline, 199 tests)
 ```
 
