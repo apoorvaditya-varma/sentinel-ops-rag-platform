@@ -81,7 +81,6 @@ function fullImage(section, file, notes) {
   s.addImage({ path: IMG(file), x: 0, y: 0, w: 10, h: 5.625, objectName: file });
   s.addShape(pres.ShapeType.rect, { x: 0, y: 5.25, w: 10, h: 0.375, fill: { color: C.background1 }, line: { color: C.background1 }, objectName: "footer strip" });
   s.addText(FOOTER_TEXT, { x: 0.5, y: 5.28, w: 8.4, h: 0.3, fontSize: 9, color: C.accent6, margin: 0, isTextBox: true, objectName: "footer" });
-  s.addText(String(SLIDE_NO), { x: 9.0, y: 5.28, w: 0.5, h: 0.3, fontSize: 9, color: C.accent6, align: "right", margin: 0, isTextBox: true, objectName: "footer number" });
   s.addNotes(notes);
   return s;
 }
