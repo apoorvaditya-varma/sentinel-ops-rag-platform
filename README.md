@@ -1,3 +1,26 @@
+<div align="center">
+
+<img src="docs/hero-banner.svg" alt="Sentinel Ops RAG Platform: local-first agentic RAG for IT operations, security and governance teams" width="100%" />
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/LangGraph-Multi--Agent-1C3C3C?style=for-the-badge" alt="LangGraph multi-agent" />
+  <img src="https://img.shields.io/badge/FastAPI-Web_%2B_API-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Qdrant-Hybrid_Search-DC244C?style=for-the-badge" alt="Qdrant hybrid search" />
+  <img src="https://img.shields.io/badge/DuckDB-Sandboxed_SQL-FFF000?style=for-the-badge&logo=duckdb&logoColor=black" alt="DuckDB sandboxed SQL" />
+</p>
+
+<p>
+  <a href="https://apoorvaditya-varma.github.io/sentinel-ops-rag-platform/"><strong>Interactive animated docs</strong></a>
+  &nbsp;·&nbsp; <a href="#quick-start">Quick start</a>
+  &nbsp;·&nbsp; <a href="#architecture">Architecture</a>
+  &nbsp;·&nbsp; <a href="#how-questions-are-answered-multi-agent">Multi-agent flow</a>
+  &nbsp;·&nbsp; <a href="docs/explainer/README.md">Non-technical explainer</a>
+  &nbsp;·&nbsp; <a href="docs/explainer-technical/README.md">Technical explainer</a>
+</p>
+
+</div>
+
 # Sentinel Ops RAG Platform
 
 An AI agent–based knowledge and decision-support system for **IT operations,
@@ -16,12 +39,20 @@ platform's subject areas reach the knowledge base.
 > Source repository: **https://github.com/apoorvaditya-varma/sentinel-ops-rag-platform**
 > (public; the repository never contains the `.env` file).
 
+| Local execution | Screened ingestion | LangGraph agent team | Documents + SQL together |
+| :--- | :--- | :--- | :--- |
+| Runs on a laptop with no Docker and no servers. Only prompts and excerpts leave for the LLM over HTTPS. | File-type guardrail, quarantine, secret redaction, prompt-injection tagging and a domain-relevance check before anything is indexed. | A supervisor plans across Researcher, Analyst, Writer and Reviewer, with bounded retries. | Policy passages cited as `[S1]` and sandboxed DuckDB results cited as `[T1]` in one answer. |
+
+> [!TIP]
+> **No API key yet?** The app still runs with AI answers switched off: uploads are screened and the chat returns the top-ranked passages with their sources.
+
 | Document | Contents |
 |---|---|
 | [docs/HANDBOOK.md](docs/HANDBOOK.md) | **Operations handbook:** start and stop the app on localhost, daily use, where data lives, routine tasks, health checks, troubleshooting, packaging |
 | [docs/SETUP.md](docs/SETUP.md) | **Setup guide:** first-time install on macOS / Linux / Windows, configuration reference, verification |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture, upload screening, retrieval, multi-agent workflow, model selection, guardrails, evaluation, limitations, challenges |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Future work: deployment, quality and cost, new agents, knowledge management, UX, security, observability |
+| [docs/index.html](https://apoorvaditya-varma.github.io/sentinel-ops-rag-platform/) | **Interactive animated docs** (GitHub Pages): clickable architecture with per-node notes, a scripted LangGraph run simulator and an upload-screening simulator |
 | [docs/explainer/](docs/explainer/README.md) | **Explainer pack for non-technical readers:** 8 diagrams, 3 animated GIFs and a 14-slide deck with speaker notes, all in plain language |
 | [docs/explainer-technical/](docs/explainer-technical/README.md) | **Technical explainer pack:** 9 diagrams, 3 animated GIFs and a 19-slide walkthrough with speaker notes: architecture, pipeline, retrieval, agent graph, guardrails, reliability, evaluation, stack |
 
@@ -33,6 +64,13 @@ Ingestion path on the left (file-type guardrail, quarantine, parse, content scan
 query path on the right (input guard, supervisor, researcher, analyst, writer, reviewer, output guard). Everything runs on the
 local machine; only prompts and excerpts leave for the LLM provider over HTTPS. An editable SVG version is at
 [docs/architecture.svg](docs/architecture.svg); more diagrams and animations are in the [technical explainer pack](docs/explainer-technical/README.md).
+
+<p align="center">
+  <img src="docs/architecture-animated.svg" alt="Animated two-lane view: screened ingestion path on the left, agentic query path on the right" width="100%" />
+</p>
+
+> [!NOTE]
+> Click through every node, step a scripted agent run, or screen a sample upload in the [interactive animated docs](https://apoorvaditya-varma.github.io/sentinel-ops-rag-platform/).
 
 ## Quick start
 
@@ -52,9 +90,19 @@ locations and troubleshooting are in the [operations handbook](docs/HANDBOOK.md)
 
 ## How questions are answered (multi-agent)
 
+<p align="center">
+  <img src="docs/multi-agent-flow.svg" alt="Multi-agent LangGraph execution flow: input guard, supervisor, researcher and analyst, writer, reviewer with one revision loop" width="100%" />
+</p>
+
+<details>
+<summary><strong>Frame-by-frame recording of one run (GIF)</strong></summary>
+<br/>
+
 ![Agent graph execution: supervisor, researcher, analyst, writer, reviewer](docs/explainer-technical/animations/anim_graph_execution.gif)
 
 *One question travelling through the LangGraph workflow: supervisor plan, researcher retrieve-and-grade loop, analyst SQL, writer, reviewer, finalize.*
+
+</details>
 
 A **supervisor** agent plans which **specialist agents** to use, based on their registered capabilities
 (`src/agents/registry.py`). Later specialists receive earlier findings:
@@ -125,9 +173,19 @@ is rejected or, if borderline, sent for an LLM decision or manual review.
 
 ## Guardrails
 
+<p align="center">
+  <img src="docs/upload-pipeline.svg" alt="Screened upload pipeline: file-type guard, quarantine, content scan, domain gate, local indexing" width="100%" />
+</p>
+
+<details>
+<summary><strong>Frame-by-frame recording of an upload (GIF)</strong></summary>
+<br/>
+
 ![Upload screening pipeline](docs/explainer-technical/animations/anim_upload_screening.gif)
 
 *Upload screening: file-type guardrail, quarantine, parse, content scan, domain relevance, then accept / needs review / reject.*
+
+</details>
 
 | When | What | Status |
 |---|---|---|
@@ -310,7 +368,8 @@ scripts/
 data/
   sample_docs/              Demo corpus (+ extra/, offtopic/, redteam/ for hand uploads)
   eval/                     retrieval_golden.yaml (24 questions), answer_golden.yaml (13 questions)
-docs/                       HANDBOOK.md, SETUP.md, ARCHITECTURE.md, architecture.svg/.png, explainer/, explainer-technical/
+docs/                       HANDBOOK.md, SETUP.md, ARCHITECTURE.md, architecture.svg/.png, animated SVGs,
+                            index.html (GitHub Pages portal), explainer/, explainer-technical/
 tests/                      pytest suite (offline, 199 tests)
 ```
 

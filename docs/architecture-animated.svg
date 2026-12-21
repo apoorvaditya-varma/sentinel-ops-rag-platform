@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 660" width="1060" height="660">
+  <title>Sentinel Ops RAG Platform — Animated Local Architecture</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .shield { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
+  </style>
+  <defs>
+    <filter id="glowC" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9z" fill="#06b6d4"/>
+    </marker>
+    <marker id="arrE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9z" fill="#10b981"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1L10 5L0 9z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect width="1060" height="660" rx="18" fill="#090d16"/>
+  <rect x="16" y="16" width="490" height="560" rx="16" fill="#111827" stroke="#10b981" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="34" y="42" fill="#10b981" font-size="13" font-weight="700">LEFT LANE: SCREENED INGESTION PATH</text>
+
+  <rect x="524" y="16" width="520" height="560" rx="16" fill="#111827" stroke="#06b6d4" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="542" y="42" fill="#06b6d4" font-size="13" font-weight="700">RIGHT LANE: AGENTIC QUERY PATH (LANGGRAPH)</text>
+
+  <!-- Paths -->
+  <path d="M260 98L260 130M260 178L260 210M260 258L260 290M260 338L260 370" stroke="#10b981" stroke-width="2" fill="none" marker-end="url(#arrE)"/>
+  <path d="M210 418C145 418 145 450 145 468" stroke="#10b981" stroke-width="2" fill="none" marker-end="url(#arrE)"/>
+  <path d="M310 418C375 418 375 450 375 468" stroke="#8b5cf6" stroke-width="2" fill="none" marker-end="url(#arrC)"/>
+  <path d="M784 96L784 126M784 172L784 202M784 452L784 476M784 522L784 540" stroke="#06b6d4" stroke-width="2" fill="none" marker-end="url(#arrC)"/>
+  <path d="M720 248C660 248 660 272 660 288M660 364C660 388 720 388 720 404" stroke="#06b6d4" stroke-width="2" fill="none" marker-end="url(#arrC)"/>
+  <path d="M848 248C908 248 908 272 908 288M908 364C908 388 848 388 848 404" stroke="#8b5cf6" stroke-width="2" fill="none" marker-end="url(#arrC)"/>
+  <path d="M565 316C538 316 538 354 565 354M884 498C930 498 930 432 884 432" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#arrA)"/>
+
+  <!-- Animated SMIL Data Packets -->
+  <circle r="4.5" fill="#10b981" filter="url(#glowC)">
+    <animateMotion dur="5s" repeatCount="indefinite" path="M 260 80 L 260 400 C 145 418 145 450 145 505"/>
+  </circle>
+  <circle r="4.5" fill="#8b5cf6" filter="url(#glowC)">
+    <animateMotion dur="5s" begin="2.5s" repeatCount="indefinite" path="M 260 80 L 260 400 C 375 418 375 450 375 505"/>
+  </circle>
+  <circle r="4.5" fill="#06b6d4" filter="url(#glowC)">
+    <animateMotion dur="6s" repeatCount="indefinite" path="M 784 78 L 784 225 C 660 248 660 272 660 326 C 660 388 720 388 784 428 L 784 550"/>
+  </circle>
+  <circle r="4.5" fill="#a78bfa" filter="url(#glowC)">
+    <animateMotion dur="6s" begin="3s" repeatCount="indefinite" path="M 784 78 L 784 225 C 908 248 908 272 908 326 C 908 388 848 388 784 428 L 784 550"/>
+  </circle>
+
+  <!-- Left Lane Nodes -->
+  <rect x="100" y="56" width="320" height="42" rx="10" fill="#151e31" stroke="#334155"/>
+  <text x="260" y="81" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="700">Upload (PDF, DOCX, MD, TXT, LOG, CSV, XLSX, JSON, YAML)</text>
+
+  <rect x="125" y="130" width="270" height="48" rx="10" fill="#151e31" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="260" y="159" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700" class="shield">🛡️ File-Type Guardrail → Quarantine</text>
+
+  <rect x="150" y="210" width="220" height="48" rx="10" fill="#151e31" stroke="#334155"/>
+  <text x="260" y="239" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">Document &amp; Table Parser</text>
+
+  <rect x="125" y="290" width="270" height="48" rx="10" fill="#151e31" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="260" y="319" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700" class="shield">🛡️ Content Scan (Secrets Redaction)</text>
+
+  <rect x="125" y="370" width="270" height="48" rx="10" fill="#151e31" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="260" y="399" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700" class="shield">🛡️ Domain Relevance Gate</text>
+
+  <rect x="34" y="468" width="220" height="86" rx="12" fill="#151e31" stroke="#10b981" stroke-width="1.8"/>
+  <text x="144" y="504" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">Qdrant Hybrid Index</text>
+  <text x="144" y="524" text-anchor="middle" fill="#94a3b8" font-size="10">Chunk → Embed → Dense + Sparse</text>
+
+  <rect x="270" y="468" width="220" height="86" rx="12" fill="#151e31" stroke="#8b5cf6" stroke-width="1.8"/>
+  <text x="380" y="504" text-anchor="middle" fill="#8b5cf6" font-size="12" font-weight="700">Sandboxed DuckDB</text>
+  <text x="380" y="524" text-anchor="middle" fill="#94a3b8" font-size="10">Load Tables + Read-Only SQL</text>
+
+  <!-- Right Lane Nodes -->
+  <rect x="674" y="56" width="220" height="40" rx="10" fill="#151e31" stroke="#334155"/>
+  <text x="784" y="80" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">User Question</text>
+
+  <rect x="654" y="126" width="260" height="46" rx="10" fill="#151e31" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="784" y="154" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700" class="shield">🛡️ Input Guard</text>
+
+  <rect x="644" y="202" width="280" height="46" rx="10" fill="#151e31" stroke="#06b6d4" stroke-width="1.8"/>
+  <text x="784" y="230" text-anchor="middle" fill="#06b6d4" font-size="12" font-weight="700">Supervisor (src/agents/graph.py)</text>
+
+  <rect x="565" y="288" width="190" height="76" rx="10" fill="#151e31" stroke="#06b6d4" stroke-width="1.6"/>
+  <text x="660" y="318" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="700">Document Researcher</text>
+  <text x="660" y="338" text-anchor="middle" fill="#f59e0b" font-size="9.5">Hybrid + Rerank + Retry Loop</text>
+
+  <rect x="813" y="288" width="190" height="76" rx="10" fill="#151e31" stroke="#8b5cf6" stroke-width="1.6"/>
+  <text x="908" y="318" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="700">Data Analyst</text>
+  <text x="908" y="338" text-anchor="middle" fill="#a78bfa" font-size="9.5">list_tables • run_sql (DuckDB)</text>
+
+  <rect x="664" y="404" width="240" height="48" rx="10" fill="#151e31" stroke="#06b6d4" stroke-width="1.6"/>
+  <text x="784" y="432" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">Answer Writer ([S1] &amp; [T1])</text>
+
+  <rect x="664" y="476" width="240" height="46" rx="10" fill="#151e31" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="784" y="504" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">Reviewer (Grounding + 1x Revision)</text>
+
+  <rect x="644" y="540" width="280" height="30" rx="8" fill="#151e31" stroke="#10b981" stroke-width="1.6"/>
+  <text x="784" y="559" text-anchor="middle" fill="#10b981" font-size="11.5" font-weight="700">🛡️ Output Guard → Cited Answer</text>
+
+  <!-- Boundary Banner -->
+  <rect x="16" y="592" width="1028" height="52" rx="12" fill="#1a2234" stroke="#06b6d4" stroke-opacity="0.5"/>
+  <text x="530" y="614" text-anchor="middle" fill="#f1f5f9" font-size="12.5" font-weight="700">🔒 Local Machine (http://127.0.0.1:7400) — Only prompts &amp; excerpts leave for LLM Provider over HTTPS (Google / OpenAI / Anthropic)</text>
+  <text x="530" y="633" text-anchor="middle" fill="#94a3b8" font-size="11">Sentinel Ops RAG Platform • FastAPI • LangGraph • Qdrant • DuckDB • github.com/apoorvaditya-varma/sentinel-ops-rag-platform</text>
+</svg>
